@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apa nak makan tonight?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Fredoka', sans-serif; background: linear-gradient(135deg, #fef08a, #fbcfe8); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 20px; box-sizing: border-box; }
+    .card { background: white; padding: 40px 30px; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); max-width: 450px; width: 100%; border: 4px solid #000; text-align: center; }
+    h1 { font-size: 2.5rem; margin: 0 0 25px 0; background: linear-gradient(45deg, #e11d48, #d97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    button { background: #f43f5e; color: white; border: 3px solid #000; padding: 16px 36px; font-size: 1.25rem; font-weight: 600; border-radius: 16px; cursor: pointer; box-shadow: 4px 4px 0 #000; transition: all 0.15s; font-family: inherit; }
+    button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+    #result { margin-top: 30px; min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .dish { font-size: 2.2rem; font-weight: 600; color: #1e293b; margin-top: 10px; animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .emoji { font-size: 5rem; margin-bottom: 10px; animation: bounce 0.6s infinite alternate; }
+    @keyframes pop { 0% { transform: scale(0.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-10px); } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Apa nak makan tonight?</h1>
+    <button onclick="pick()">Pilih untuk saya!</button>
+    <div id="result"></div>
+  </div>
+  <script>
+    const dishes = [
+      { n: 'Nasi Lemak', e: '🍛' }, { n: 'Roti Canai', e: '🫓' }, { n: 'Laksa', e: '🍜' },
+      { n: 'Satay', e: '🍢' }, { n: 'Mee Goreng', e: '🍝' }, { n: 'Cendol', e: '🍧' },
+      { n: 'Rendang', e: '🥩' }, { n: 'Teh Tarik', e: '☕' }, { n: 'Mee Rebus', e: '🍲' },
+      { n: 'Nasi Kerabu', e: '🍚' }
+    ];
+    function pick() {
+      const d = dishes[Math.floor(Math.random() * dishes.length)];
+      document.getElementById('result').innerHTML = `<div class="emoji">${d.e}</div><div class="dish">${d.n}</div>`;
+    }
+  </script>
+</body>
+</html>
